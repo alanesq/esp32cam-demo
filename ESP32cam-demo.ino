@@ -99,7 +99,7 @@
 // ---------------------------------------------------------------
 
  char* stitle = "SideCam";                        // title of this sketch
- char* sversion = "06Mar26";                            // Sketch version
+ char* sversion = "11Nov26";                            // Sketch version
 
  const float MAX_TEMP_C = 75.0;                         // ESP temperate above which live streaming is stopped
  
@@ -1879,12 +1879,11 @@ void handleSwitch() {
             if (val == 0) {
               digitalWrite(outputGPIOpin, !BonStatus);
               reply = "Switched off";
+              BchangeTime = millis(); 
             }
             if (val == 1) {
               digitalWrite(outputGPIOpin, BonStatus);
-              // bodge as relay seems to fail to switch for some reason???
-                delay(20);
-                digitalWrite(outputGPIOpin, BonStatus);
+              BchangeTime = millis(); 
               reply = "Switched on";
             }
           }
